@@ -1,0 +1,55 @@
+{
+  "name": "suivie-paie",
+  "version": "0.1.0",
+  "description": "تسيير الرواتب والأجور للموظفين والأساتذة والمتعاقدين",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"tsc --watch\" \"wait-on dist/main/main.js && electron .\"",
+    "build": "tsc && node scripts/copy-renderer.cjs",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "test": "npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "dz.suiviepaie.desktop",
+    "productName": "تسيير الرواتب",
+    "artifactName": "SuiviPaie-${version}-${arch}.${ext}",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "SuiviPaie-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "تسيير الرواتب"
+    },
+    "portable": {
+      "artifactName": "SuiviPaie-Portable-${version}-${arch}.${ext}"
+    }
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2"
+  }
+}
